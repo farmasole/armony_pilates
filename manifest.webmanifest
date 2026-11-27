@@ -1,5 +1,5 @@
 {
-  "name": "Armony Pilates",
+  "name": "Studio Armony Pilates",
   "short_name": "Armony",
   "description": "Calendario lezioni e abbonamenti dello studio (sola consultazione)",
   "start_url": "./index.html",
@@ -7,7 +7,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f4f4ef",
-  "theme_color": "#4f7a5c",
+  "theme_color": "#f3f3ef",
   "lang": "it",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},

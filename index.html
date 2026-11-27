@@ -3,24 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4f7a5c">
+<meta name="theme-color" content="#f3f3ef">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Armony Pilates</title>
+<title>Studio Armony Pilates</title>
 <style>
-:root{--bg:#f4f4ef;--card:#fff;--fg:#1c1c19;--fg2:#55544e;--mut:#7a796f;--line:#e3e2da;--accent:#4f7a5c;--accent-ink:#fff;--warn:#8a5a00;--warn-bg:#fff4dc;--hol:#a3473a;--hol-bg:#fbefed}
-@media(prefers-color-scheme:dark){:root{--bg:#121211;--card:#1b1b19;--fg:#f0efec;--fg2:#c3c2b7;--mut:#9a998f;--line:#2e2e2b;--accent:#7fb18d;--accent-ink:#0f1a12;--warn:#f0c46a;--warn-bg:#2a2314;--hol:#e28b7e;--hol-bg:#392321}}
+:root{--bg:#f4f4ef;--card:#fff;--fg:#1c1c19;--fg2:#55544e;--mut:#7a796f;--line:#e3e2da;--accent:#364086;--accent-ink:#fff;--hd-bg:#edf0f9;--hd-line:#dadde7;--hd-sub:#6c7191;--logo:#1a12ee;--warn:#8a5a00;--warn-bg:#fff4dc;--hol:#a3473a;--hol-bg:#fbefed}
+@media(prefers-color-scheme:dark){:root{--bg:#121211;--card:#1b1b19;--fg:#f0efec;--fg2:#c3c2b7;--mut:#9a998f;--line:#2e2e2b;--accent:#9aa6f0;--accent-ink:#0f1230;--hd-bg:#1d2030;--hd-line:#2e3350;--hd-sub:#9aa0c4;--logo:#8b91ff;--warn:#f0c46a;--warn-bg:#2a2314;--hol:#e28b7e;--hol-bg:#392321}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 button,input,select{font:inherit;color:inherit}
-header{position:sticky;top:0;z-index:5;background:var(--accent);color:var(--accent-ink);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;align-items:center;gap:10px}
-header h1{font-size:18px;margin:0;font-weight:700;line-height:1.15}
-header small{display:block;font-size:12px;opacity:.9;font-weight:400}
-header .sp{flex:1}
-.ib{background:rgba(255,255,255,.18);border:0;border-radius:10px;width:40px;height:40px;color:inherit;font-size:20px;cursor:pointer}
-.ib:active{background:rgba(255,255,255,.32)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(8px + env(safe-area-inset-top,0px)) 12px 6px}
+.hd{display:flex;align-items:center;gap:12px;background:var(--hd-bg);border:1px solid var(--hd-line);border-radius:18px;padding:10px 10px 10px 14px}
+.hd svg{width:20px;height:37px;flex:none}
+.hd .ht{flex:1;min-width:0}
+.hd h1{font-size:21px;margin:0;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--accent)}
+.hd .cap{display:block;font-size:11px;letter-spacing:.16em;color:var(--hd-sub);margin-top:3px}
+.hd .stamp{display:block;font-size:12px;color:var(--hd-sub);margin-top:1px}
+.ib{background:transparent;border:1px solid var(--hd-line);border-radius:12px;width:42px;height:42px;color:var(--accent);font-size:20px;cursor:pointer;flex:none}
+.ib:active{background:var(--hd-line)}
 .ib.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .banner{margin:10px 12px 0;padding:10px 12px;border-radius:12px;background:var(--warn-bg);color:var(--fg);border:1px solid var(--warn);font-size:14px}
 .banner[hidden]{display:none}
@@ -46,7 +49,8 @@ nav button[aria-selected=true]{color:var(--accent);font-weight:700}
 .day[aria-pressed=true] small,.day[aria-pressed=true] b{color:var(--accent-ink)}
 .day[aria-pressed=true] i{background:var(--accent-ink)}
 .tools{display:flex;gap:8px;margin-bottom:8px}
-.tools button,.tools label{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px;text-align:center;cursor:pointer;font-size:14px}
+.tools button,.tools label{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px;text-align:center;cursor:pointer;font-size:14px}
+.tools button[aria-pressed=true]#togRen{border-color:var(--accent);color:var(--accent);font-weight:700}
 .tools input{position:absolute;opacity:0;width:1px;height:1px}
 h2{font-size:18px;margin:10px 0 2px}
 .sub{color:var(--fg2);font-size:14px;margin:0 0 10px}
@@ -60,6 +64,16 @@ h2{font-size:18px;margin:10px 0 2px}
 .slot .n{font-size:15px;display:flex;justify-content:space-between;gap:8px}
 .slot .n span{color:var(--mut);font-size:13px;white-space:nowrap}
 .empty{color:var(--mut);text-align:center;padding:28px 10px}
+.rn-div{border-top:1px solid var(--line);margin-top:6px;padding-top:4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.rn{font-style:italic;color:var(--fg2);font-size:15px}
+.rn::before{content:"↻ ";font-style:normal;color:var(--accent);font-weight:700}
+.slot.ren-only{border-style:dashed;border-left-width:3px;background:transparent!important}
+.slot.ren-only .h b{font-style:italic}
+.un{border:1px dashed var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.un .rn-div{border:0;margin:0 0 4px;padding:0}
+.leg{font-size:12.5px;color:var(--mut);margin:-4px 0 10px}
+.day.hasren i{opacity:1;background:transparent;border:1.5px solid var(--accent);height:6px;width:6px}
+.day[aria-pressed=true].hasren i{border-color:var(--accent-ink)}
 /* abbonamenti */
 .bar{display:grid;gap:8px;margin-bottom:8px}
 .bar input[type=search],.bar select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
@@ -97,9 +111,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </head>
 <body>
 <header>
-  <div><h1>Armony Pilates</h1><small id="stamp">Nessun dato</small></div>
-  <div class="sp"></div>
-  <button class="ib" id="refresh" aria-label="Aggiorna ora" title="Aggiorna ora">↻</button>
+  <div class="hd">
+    <svg viewBox="0 0 20 37" aria-hidden="true"><path d="M7 1.5C8 8 11.3 16 11.6 26c.1 3-1 5.2-2.6 6.7" fill="none" stroke="var(--logo)" stroke-width="2.5" stroke-linecap="round"/><path d="M8.5 32.2c3.6.9 6.4.2 9.5 1.1" fill="none" stroke="var(--logo)" stroke-width="2.1" stroke-linecap="round"/><circle cx="4.6" cy="31.4" r="2.8" fill="var(--logo)"/></svg>
+    <div class="ht"><h1>Studio Armony Pilates</h1><span class="cap">CRUSCOTTO GESTIONALE</span><span class="stamp" id="stamp">Nessun dato</span></div>
+    <button class="ib" id="refresh" aria-label="Aggiorna ora" title="Aggiorna ora">↻</button>
+  </div>
 </header>
 <div class="banner" id="banner" hidden></div>
 
@@ -125,10 +141,12 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     </div>
     <div class="tools">
       <button id="goToday">Oggi</button>
-      <label>Vai a una data<input type="date" id="goDate"></label>
+      <label>Vai a data<input type="date" id="goDate"></label>
+      <button id="togRen" aria-pressed="true">↻ Rinnovi</button>
     </div>
     <h2 id="dayTitle"></h2>
     <p class="sub" id="daySub"></p>
+    <p class="leg" id="dayLeg" hidden>↻ in corsivo = rinnovo previsto, non ancora una lezione.</p>
     <div id="dayClosed"></div>
     <div id="slots"></div>
   </section>
@@ -246,7 +264,12 @@ function buildIndex(payload){
     if(!bySub.has(iid))bySub.set(iid,[]);bySub.get(iid).push({d,h})}
   for(const v of bySub.values())v.sort((a,b)=>a.d-b.d||a.h-b.h);
   const closures=(payload.closures||[]).map(x=>({from:Number(x.from),to:Number(x.to),label:String(x.label||'Chiusura studio'),h1:x.h1==null?null:Number(x.h1),h2:x.h2==null?null:Number(x.h2)})).filter(x=>isFinite(x.from)&&isFinite(x.to));
-  return{raw,cli,pac,isc,byDay,bySub,closures}}
+  const ren=new Map();
+  for(const r of payload.forecast||[]){
+    const d=toDay(r.due);if(d==null)continue;
+    const h=(r.hours||[]).map(Number).find(x=>x>=1&&x<=13)||null;
+    if(!ren.has(d))ren.set(d,[]);ren.get(d).push({name:String(r.name||'Cliente'),h,tip:Number(r.tip)||1})}
+  return{raw,cli,pac,isc,byDay,bySub,closures,ren}}
 const cliName=c=>String((c&&(c.Nominativo||[c.Cognome,c.Nome].filter(Boolean).join(' ')||c.NominativoBreve||c.ID_cl))||'').trim()||'—';
 const part=x=>x.h1!=null&&x.h2!=null;
 function closureLabel(d){
@@ -267,7 +290,16 @@ function daySlots(d){
     if(!map.has(key))map.set(key,{h:l.h,tip,people:[]});
     const nl=Number(a['Numero lezioni']),list=IDX.bySub.get(l.iid)||[],pos=list.findIndex(x=>x.d===d&&x.h===l.h)+1;
     map.get(key).people.push({name:cliName(IDX.cli.get(Number(a.ID_cliente))),lab:nl>0?pos+' / '+nl:(nl===-2?'singolo':nl===-1?'prova':''),last:nl>0&&pos===list.length&&pos>0})}
-  return[...map.values()].sort((a,b)=>a.h-b.h||a.tip-b.tip).map(s=>({...s,people:s.people.sort((p,q)=>p.name.localeCompare(q.name,'it'))}))}
+  if(SHOW_REN)for(const r of IDX.ren.get(d)||[]){
+    if(r.h==null)continue;
+    const key=r.h+'|'+r.tip;
+    if(!map.has(key))map.set(key,{h:r.h,tip:r.tip,people:[]});
+    (map.get(key).ren=map.get(key).ren||[]).push(r.name)}
+  return[...map.values()].sort((a,b)=>a.h-b.h||a.tip-b.tip).map(s=>({...s,people:s.people.sort((p,q)=>p.name.localeCompare(q.name,'it')),ren:(s.ren||[]).sort((p,q)=>p.localeCompare(q,'it'))}))}
+function dayUnplaced(d){
+  if(!IDX||!SHOW_REN)return[];
+  return(IDX.ren.get(d)||[]).filter(r=>r.h==null).map(r=>r.name).sort((p,q)=>p.localeCompare(q,'it'))}
+const renCount=d=>IDX?(IDX.ren.get(d)||[]).length:0;
 
 function subsRows(){
   if(!IDX)return[];
@@ -286,7 +318,7 @@ function subsRows(){
   return out}
 
 /* ---------- interfaccia ---------- */
-let VIEW='cal',SEL=todaySerial(),SUBST='run';
+let VIEW='cal',SEL=todaySerial(),SUBST='run',SHOW_REN=true;try{SHOW_REN=localStorage.getItem('armony-phone-ren')!=='0'}catch(e){}
 function showView(v){
   VIEW=v;
   for(const x of['login','cal','sub'])$('#v-'+x).hidden=(x!==v);
@@ -304,19 +336,22 @@ function renderCal(){
   const T=todaySerial(),p=parts(SEL),mon=SEL-((p.wd+6)%7);
   let h='';
   for(let i=0;i<7;i++){
-    const d=mon+i,q=parts(d),has=(IDX&&(IDX.byDay.get(d)||[]).length>0);
-    h+='<button class="day'+(q.wd===0?' sun':'')+(holiday(d)?' hol':'')+(d===T?' today':'')+(has?' has':'')+'" data-d="'+d+'" aria-pressed="'+(d===SEL)+'"><small>'+GS[q.wd]+'</small><b>'+q.d+'</b><i></i></button>'}
+    const d=mon+i,q=parts(d),has=(IDX&&(IDX.byDay.get(d)||[]).length>0),hr=!has&&SHOW_REN&&renCount(d)>0;
+    h+='<button class="day'+(q.wd===0?' sun':'')+(holiday(d)?' hol':'')+(d===T?' today':'')+(has?' has':(hr?' hasren':''))+'" data-d="'+d+'" aria-pressed="'+(d===SEL)+'"><small>'+GS[q.wd]+'</small><b>'+q.d+'</b><i></i></button>'}
   $('#days').innerHTML=h;
   const lt=longDay(SEL);$('#dayTitle').textContent=lt.charAt(0).toUpperCase()+lt.slice(1);
-  const slots=daySlots(SEL),np=slots.reduce((a,s)=>a+s.people.length,0);
-  $('#daySub').textContent=slots.length?fmt(np)+(np===1?' iscritto':' iscritti')+' in '+fmt(slots.length)+(slots.length===1?' lezione':' lezioni'):'';
+  const slots=daySlots(SEL),un=dayUnplaced(SEL),np=slots.reduce((a,s)=>a+s.people.length,0),nl=slots.filter(s=>s.people.length).length,nr=SHOW_REN?renCount(SEL):0;
+  $('#daySub').textContent=(nl?fmt(np)+(np===1?' iscritto':' iscritti')+' in '+fmt(nl)+(nl===1?' lezione':' lezioni'):'')+(nl&&nr?' · ':'')+(nr?fmt(nr)+(nr===1?' rinnovo previsto':' rinnovi previsti'):'');
+  $('#dayLeg').hidden=!nr;
   const cl=closureLabel(SEL),pn=partialNote(SEL);
   $('#dayClosed').innerHTML=(cl?'<div class="closed"><b>Studio chiuso</b> · '+esc(cl)+'</div>':'')+(pn?'<div class="closed">'+esc(pn)+'</div>':'');
   const now=new Date(),nowH=now.getHours();
   $('#slots').innerHTML=slots.length?slots.map(s=>{
     const c=tipColor(s.tip),p2=IDX.pac.get(s.tip),max=p2?p2.max:0,past=SEL<T||(SEL===T&&7+s.h<=nowH);
-    return'<div class="slot'+(past?' past':'')+'" style="border-left-color:'+c[1]+';background:linear-gradient(90deg,'+c[0]+'55,transparent 60%),var(--card)"><div class="t">'+hourLabel(s.h)+'</div><div class="b"><div class="h"><b>'+esc(p2?p2.name:'—')+'</b><span>'+s.people.length+(max?' / '+max:'')+'</span></div>'+s.people.map(x=>'<div class="n">'+esc(x.name)+'<span>'+esc(x.lab)+(x.last?' · ultima':'')+'</span></div>').join('')+'</div></div>'}).join('')
-    :(cl?'':'<div class="empty">Nessuna lezione in questo giorno.</div>')}
+    const only=!s.people.length;
+    return'<div class="slot'+(past?' past':'')+(only?' ren-only':'')+'" style="border-left-color:'+c[1]+';'+(only?'':'background:linear-gradient(90deg,'+c[0]+'55,transparent 60%),var(--card)')+'"><div class="t">'+hourLabel(s.h)+'</div><div class="b"><div class="h"><b>'+esc(p2?p2.name:'—')+'</b><span>'+(only?'rinnovi previsti':s.people.length+(max?' / '+max:''))+'</span></div>'+s.people.map(x=>'<div class="n">'+esc(x.name)+'<span>'+esc(x.lab)+(x.last?' · ultima':'')+'</span></div>').join('')+(s.ren.length?(only?'':'<div class="rn-div">Rinnovi previsti</div>')+s.ren.map(n=>'<div class="rn">'+esc(n)+'</div>').join(''):'')+'</div></div>'}).join('')
+      +(un.length?'<div class="un"><div class="rn-div">Rinnovi previsti · orario da definire</div>'+un.map(n=>'<div class="rn">'+esc(n)+'</div>').join('')+'</div>':'')
+    :(un.length?'<div class="un"><div class="rn-div">Rinnovi previsti · orario da definire</div>'+un.map(n=>'<div class="rn">'+esc(n)+'</div>').join('')+'</div>':(cl?'':'<div class="empty">Nessuna lezione in questo giorno.</div>'))}
 
 let SUBS_CACHE=[];
 function renderSubs(){
@@ -376,6 +411,8 @@ $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;SEL=+b.dataset.d;renderCal()});
 $('#wPrev').onclick=()=>{SEL-=7;renderCal()};
 $('#wNext').onclick=()=>{SEL+=7;renderCal()};
+function paintTog(){$('#togRen').setAttribute('aria-pressed',SHOW_REN)}
+$('#togRen').onclick=()=>{SHOW_REN=!SHOW_REN;try{localStorage.setItem('armony-phone-ren',SHOW_REN?'1':'0')}catch(e){}paintTog();renderCal()};paintTog();
 $('#goToday').onclick=()=>{SEL=todaySerial();renderCal()};
 $('#goDate').addEventListener('change',e=>{const d=toDay(e.target.value);if(d!=null){SEL=d;renderCal()}});
 $('#q').addEventListener('input',renderSubs);
