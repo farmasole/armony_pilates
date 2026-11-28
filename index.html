@@ -174,10 +174,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
 <dialog id="dlg"><div class="sheet" id="sheet"></div></dialog>
 
+<script src="armony-config.js"></script>
 <script>
 'use strict';
-const SUPA_URL='https://taytfwyxwejjczejfgnx.supabase.co';
-const SUPA_KEY='sb_publishable_AO8wWwnIUjIGUAemt2V07g_2SqrO7Lf';
+const CFG=window.ARMONY_CONFIG||{};
+const SUPA_URL=CFG.supabaseUrl||'',SUPA_KEY=CFG.supabaseKey||'';
 const SESS_KEY='armony-phone-session-v1';
 const POLL_MS=120000;
 
@@ -435,6 +436,7 @@ setInterval(()=>{if(!document.hidden)sync(false)},POLL_MS);
 
 /* ---------- avvio ---------- */
 (async()=>{
+  if(!SUPA_URL||!SUPA_KEY){showView('login');$('#loginErr').textContent='Manca il file armony-config.js accanto a index.html: l\u2019app non sa a quale archivio collegarsi.';$('#loginBtn').disabled=true;return}
   const c=await kvGet('cache');
   if(c&&c.payload){applyCache(c);showView('cal');renderAll()}
   else showView(SESS?'cal':'login');
